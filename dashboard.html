@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Issue Tracker Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-left">
+          <div class="nav-logo"><i class="fa-brands fa-github"></i></div>
+          <span class="nav-brand">GitHub Issue Tracker</span>
+        </div>
+
+        <div class="nav-right">
+          <div class="search-wrapper">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search issues..."
+              class="search-input"
+            />
+          </div>
+          <button id="logoutBtn" class="newadd">
+            <i class="fa-solid fa-plus"></i> New Issue
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-status="all">All</button>
+        <button class="tab-btn" data-status="open">Open</button>
+        <button class="tab-btn" data-status="closed">Closed</button>
+      </div>
+      <div class="stats-bar">
+        <div class="stats-left">
+          <span class="stats-icon"><i class="fa-solid fa-circle-check"></i> </span>
+          <div style="display: flex; flex-direction: column;">
+            <span class="stats-text">
+              <span id="issueCount">0</span> Issues</span
+            >
+            <span>Track and manage your project issues</span>
+          </div>
+        </div>
+        <div class="stats-right">
+          <span class="stats-indicator open">
+            <span class="dot green"></span>
+            Open: <span id="openCount">0</span>
+          </span>
+          <span class="stats-indicator closed">
+            <span class="dot purple"></span>
+            Closed: <span id="closedCount">0</span>
+          </span>
+        </div>
+      </div>
+      <div id="loadingSpinner" class="spinner-container hidden">
+        <div class="spinner"></div>
+      </div>
+
+      <div id="issuesGrid" class="issues-grid"></div>
+    </main>
+
+    <div id="issueModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <button onclick="closeModal()" class="modal-close">&times;</button>
+        </div>
+        <div id="modalContent" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
